@@ -17,6 +17,14 @@ const pool = new Pool({
     : false
 });
 
+const fs = require('fs');
+if (process.env.DATABASE_URL) {
+  const sql = fs.readFileSync(path.join(__dirname, 'alagamart_railway.sql'), 'utf8');
+  pool.query(sql)
+    .then(() => console.log('AlagaMart tables & seed data ready!'))
+    .catch((err) => console.error('SQL init error:', err.message));
+}
+
 // Health check
 app.get('/api/health', async (req, res) => {
   try {
