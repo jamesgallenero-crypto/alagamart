@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Portal — AlagaMart Davao City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            cream: '#FAF8F4',
+            forest: {
+              900: '#144033',
+              800: '#1A5241',
+              700: '#1D6652',
+              100: '#E6F0EC',
+              50: '#F2F7F5'
+            },
+            sand: {
+              100: '#FDF5EC',
+              200: '#F4D6B8',
+              400: '#E9BA8B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-30 bg-[#FAF8F4]/95 backdrop-blur border-b border-forest-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/index.html" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-forest-700 text-white flex items-center justify-center shadow-sm group-hover:bg-forest-900 transition-colors">
+          <i data-lucide="paw-print" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-forest-900 block leading-none">AlagaMart</span>
+          <span class="text-[11px] font-medium text-forest-700 tracking-wide">Davao City Marketplace</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center bg-white border border-forest-100 rounded-full p-1 shadow-sm" aria-label="Main navigation">
+        <a href="/index.html" class="px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5 text-forest-900 hover:bg-forest-100">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Marketplace</span>
+        </a>
+        <a href="/seller.html" id="navSellerLink" class="px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5 bg-forest-900 text-white">
+          <i data-lucide="store" class="w-4 h-4"></i>
+          <span id="desktopSellerTabLabel">Seller Portal</span>
+          <span id="sellerBadge" class="hidden ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-sand-200 text-forest-900 font-bold">0</span>
+        </a>
+        <a href="/admin.html" id="navAdminLink" class="px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5 text-forest-900 hover:bg-forest-100">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Admin Panel</span>
+          <span id="adminBadge" class="hidden ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">0</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="/reservations.html" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-forest-100 text-forest-900 hover:bg-forest-50 transition-colors shadow-sm">
+          <i data-lucide="calendar-check" class="w-4 h-4 text-forest-700"></i>
+          <span class="hidden sm:inline">My Reservations</span>
+          <span id="buyerResCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-sand-200 text-forest-900 font-bold">0</span>
+        </a>
+        <a href="/login.html" id="openAuthBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest-900 text-white hover:bg-forest-700 transition-colors shadow-sm">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Sign In</span>
+        </a>
+        <div id="userChip" class="hidden items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-white border border-forest-100 shadow-sm">
+          <span id="userChipAvatar" class="w-6 h-6 rounded-full bg-forest-700 text-white text-[11px] font-bold flex items-center justify-center">U</span>
+          <div class="hidden sm:block text-left leading-tight mr-1">
+            <div id="userChipName" class="text-xs font-bold text-forest-900 max-w-[110px] truncate"></div>
+            <div id="userChipRole" class="text-[10px] font-semibold text-forest-700 uppercase"></div>
+          </div>
+          <button id="logoutBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-forest-50 text-forest-900 hover:bg-rose-100 hover:text-rose-900 transition-colors">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:hidden border-t border-forest-100 bg-white px-3 py-2 flex items-center justify-around gap-1">
+      <a href="/index.html" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1 text-forest-900 hover:bg-forest-100">
+        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+        <span>Marketplace</span>
+      </a>
+      <a href="/seller.html" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1 bg-forest-900 text-white">
+        <i data-lucide="store" class="w-3.5 h-3.5"></i>
+        <span>Seller</span>
+      </a>
+      <a href="/admin.html" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1 text-forest-900 hover:bg-forest-100">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+        <span>Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div id="sellerAuthGate" class="hidden bg-white rounded-2xl p-8 border border-forest-100 text-center space-y-4">
+      <h1 class="text-2xl font-extrabold text-forest-900">Seller Portal</h1>
+      <p class="text-sm text-forest-700 max-w-md mx-auto">Sign in as a Seller (or apply as a Customer) to manage your Davao animal listings and reservation requests.</p>
+      <a href="/login.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-900 text-white text-sm font-bold hover:bg-forest-700">Go to Sign In</a>
+    </div>
+
+    <div id="sellerDashboard" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl p-5 sm:p-6 border border-forest-100 shadow-sm">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl font-extrabold text-forest-900">Seller Portal</h1>
+            <span id="currentSellerStatusPill" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+          </div>
+          <p class="text-sm text-forest-700">Manage seller verification, post and update animal listings, and respond to reservations.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="activeSellerSelect" class="text-xs font-semibold text-forest-700">Active Seller:</label>
+          <select id="activeSellerSelect" class="px-3 py-2 rounded-xl border border-forest-100 bg-cream text-sm font-semibold"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl p-5 border border-forest-100 shadow-sm space-y-4">
+            <h2 class="font-bold text-lg text-forest-900">Seller Profile &amp; Verification</h2>
+            <form id="sellerProfileForm" class="space-y-3 text-sm">
+              <input id="spName" type="text" required placeholder="Farm / Kennel Name" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50" />
+              <div class="grid grid-cols-2 gap-3">
+                <select id="spLocation" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50">
+                  <option value="Matina">Matina / Talomo</option>
+                  <option value="Buhangin">Buhangin</option>
+                  <option value="Toril">Toril</option>
+                  <option value="Mintal">Mintal / Tugbok</option>
+                  <option value="Calinan">Calinan</option>
+                </select>
+                <input id="spPhone" type="text" required placeholder="Contact Number" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50" />
+              </div>
+              <input id="spDoc" type="text" required placeholder="Verification Document Ref" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50" />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-forest-100 text-forest-900 font-bold hover:bg-forest-700 hover:text-white">Save &amp; Submit Verification Info</button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-forest-100 shadow-sm space-y-4">
+            <h2 class="font-bold text-lg text-forest-900">Post New Animal Listing</h2>
+            <form id="postListingForm" class="space-y-3 text-sm">
+              <input id="plTitle" type="text" required placeholder="Listing Title" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50" />
+              <div class="grid grid-cols-2 gap-3">
+                <select id="plCategory" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50">
+                  <option value="Dog">Dog</option><option value="Cat">Cat</option><option value="Chicken">Chicken</option><option value="Duck">Duck</option><option value="Rabbit">Rabbit</option>
+                </select>
+                <input id="plBreed" type="text" required placeholder="Breed / Strain" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <input id="plAge" type="text" required placeholder="Age (e.g., 3 months)" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50" />
+                <input id="plPrice" type="number" min="50" required placeholder="Price (PHP)" class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50" />
+              </div>
+              <textarea id="plHealth" rows="2" required placeholder="Health & vaccination details..." class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/50"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-forest-700 text-white font-bold hover:bg-forest-900">Submit Listing for Review</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl p-5 border border-forest-100 shadow-sm space-y-4">
+            <h2 class="font-bold text-lg text-forest-900">Incoming Reservation Requests</h2>
+            <div id="sellerReservationsList" class="space-y-3"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-forest-100 shadow-sm space-y-4">
+            <h2 class="font-bold text-lg text-forest-900">My Animal Listings</h2>
+            <div id="sellerListingsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="editListingModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-forest-100">
+      <div class="flex items-center justify-between border-b border-forest-100 pb-3">
+        <h2 class="text-lg font-extrabold text-forest-900">Update Animal Listing</h2>
+        <button id="closeEditListingModal" type="button" class="p-2 rounded-full hover:bg-forest-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="editListingForm" class="space-y-3 text-sm">
+        <input id="elId" type="hidden" />
+        <input id="elTitle" type="text" required class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/60" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="elBreed" type="text" required class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/60" />
+          <input id="elAge" type="text" required class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/60" />
+        </div>
+        <input id="elPrice" type="number" min="50" required class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/60" />
+        <textarea id="elHealth" rows="3" required class="w-full px-3 py-2 rounded-xl border border-forest-100 bg-cream/60"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-forest-700 text-white font-bold hover:bg-forest-900">Save Listing Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-forest-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-forest-700 flex items-center gap-2.5 text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-sand-200 shrink-0"></i>
+    <span id="toastMsg"></span>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
