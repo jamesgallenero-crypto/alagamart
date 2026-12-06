@@ -1,12 +1,6 @@
--- ============================================================================
--- AlagaMart: Davao City Domestic Pets & Farm Animals Marketplace
--- Railway-Compatible PostgreSQL Schema & Seed Data
--- Run directly in Railway PostgreSQL (Query tab or via psql $DATABASE_URL)
--- ============================================================================
-
 BEGIN;
 
--- 1. Platform Users (Buyers, Sellers, Admins)
+--Platform Users (Buyers, Sellers, Admins)
 CREATE TABLE IF NOT EXISTS users (
   id SERIAL PRIMARY KEY,
   full_name VARCHAR(120) NOT NULL,
@@ -19,7 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 2. Seller Verification Profiles
+--Seller Verification Profiles
 CREATE TABLE IF NOT EXISTS seller_profiles (
   id SERIAL PRIMARY KEY,
   user_id INTEGER UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -33,7 +27,7 @@ CREATE TABLE IF NOT EXISTS seller_profiles (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 3. Animal Listings (Domestic Pets & Permitted Farm Animals)
+--Animal Listings (Domestic Pets & Permitted Farm Animals)
 CREATE TABLE IF NOT EXISTS animal_listings (
   id SERIAL PRIMARY KEY,
   seller_id INTEGER NOT NULL REFERENCES seller_profiles(id) ON DELETE CASCADE,
@@ -51,7 +45,7 @@ CREATE TABLE IF NOT EXISTS animal_listings (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 4. Saved / Favorited Listings
+--Saved / Favorited Listings
 CREATE TABLE IF NOT EXISTS saved_listings (
   buyer_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   listing_id INTEGER NOT NULL REFERENCES animal_listings(id) ON DELETE CASCADE,
@@ -59,7 +53,7 @@ CREATE TABLE IF NOT EXISTS saved_listings (
   PRIMARY KEY (buyer_id, listing_id)
 );
 
--- 5. Buyer-Seller Messages
+--Buyer-Seller Messages
 CREATE TABLE IF NOT EXISTS messages (
   id SERIAL PRIMARY KEY,
   listing_id INTEGER NOT NULL REFERENCES animal_listings(id) ON DELETE CASCADE,
@@ -69,7 +63,7 @@ CREATE TABLE IF NOT EXISTS messages (
   sent_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 6. Reservation & Safe Handover Requests
+--Reservation & Safe Handover Requests
 CREATE TABLE IF NOT EXISTS reservations (
   id SERIAL PRIMARY KEY,
   listing_id INTEGER NOT NULL REFERENCES animal_listings(id) ON DELETE CASCADE,
@@ -83,7 +77,7 @@ CREATE TABLE IF NOT EXISTS reservations (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 7. Reported Listings Moderation Queue
+--Reported Listings Moderation Queue
 CREATE TABLE IF NOT EXISTS listing_reports (
   id SERIAL PRIMARY KEY,
   listing_id INTEGER NOT NULL REFERENCES animal_listings(id) ON DELETE CASCADE,
@@ -94,15 +88,13 @@ CREATE TABLE IF NOT EXISTS listing_reports (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Indexes for fast Marketplace filtering
+--Indexes for fast Marketplace filtering
 CREATE INDEX IF NOT EXISTS idx_listings_status_cat ON animal_listings(approval_status, category);
 CREATE INDEX IF NOT EXISTS idx_listings_location ON animal_listings(davao_location);
 CREATE INDEX IF NOT EXISTS idx_reservations_listing ON reservations(listing_id, status);
 CREATE INDEX IF NOT EXISTS idx_messages_listing ON messages(listing_id, sent_at);
 
--- ============================================================================
 -- Seed Data (Sample Davao City Users, Sellers, Listings, and Reservation)
--- ============================================================================
 
 INSERT INTO users (id, full_name, email, password_hash, role, phone, davao_district)
 VALUES
