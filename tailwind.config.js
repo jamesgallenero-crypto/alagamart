@@ -1,0 +1,1 @@
+module.exports={content:['./public/*.html','./public/app.js'],theme:{extend:{colors:{cream:'#FAF8F4',forest:{50:'#F2F7F4',100:'#E6F0EC',200:'#C5DDD3',700:'#1D6652',800:'#165242',900:'#144033'},sand:{100:'#F4D6B8',300:'#E9BA8B'}}}},plugins:[]};

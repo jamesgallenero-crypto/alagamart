@@ -1,16 +1,24 @@
 {
   "name": "alagamart-davao",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "AlagaMart - Web-Based E-Commerce Marketplace for Domestic Pets and Farm Animals in Davao City",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "tailwindcss -i src/tailwind.css -o public/tailwind.css --minify",
+    "check": "node --check server.js && node --check public/app.js",
+    "test": "node --test"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "engines": {
+    "node": ">=22 <25"
   }
 }
